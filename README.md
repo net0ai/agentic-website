@@ -1,8 +1,8 @@
 # agentic-website
 
-Static marketing site for **[agentic.ae](https://agentic.ae)** — the “Coming Soon” landing page with an early-access waitlist form.
+Standalone repository for the **[agentic.ae](https://agentic.ae)** brand surface — the “Coming Soon” landing page with an early-access waitlist form.
 
-Hosted on **OCI Kubernetes (OKE)** in Dubai (`me-dubai-1`), not AWS CloudFront. The site is a tiny nginx container; lead capture posts to the MOEI Brain API in-cluster.
+This repo is **fully independent** from [moei-ai-office](https://github.com/net0ai/moei-ai-office). All HTML, assets, Docker, Helm, and CI live here. The platform monorepo only hosts the Brain API that receives waitlist submissions.
 
 ## Stack
 
@@ -11,9 +11,9 @@ Hosted on **OCI Kubernetes (OKE)** in Dubai (`me-dubai-1`), not AWS CloudFront. 
 | Source | Plain HTML / CSS / JS in this repo |
 | Runtime | `nginxinc/nginx-unprivileged:1.27-alpine` |
 | Registry | `dxb.ocir.io/axk5xnnluo5q/agentic-website` |
-| Cluster | OKE `agentic-website` namespace |
+| Cluster | OKE `agentic-website` namespace (`me-dubai-1`) |
 | Ingress | `agentic.ae` + `www.agentic.ae` → nginx ingress (DigiCert `*.agentic.ae`) |
-| Waitlist API | `POST /api/edge/marketing-interest` → Brain (`tenant-moei`) |
+| Waitlist API | Same-origin `POST /api/edge/marketing-interest` → MOEI Brain in-cluster |
 
 ## Local preview
 
@@ -23,7 +23,7 @@ docker run --rm -p 8080:8080 agentic-website:local
 open http://localhost:8080
 ```
 
-Form submission requires the in-cluster Brain proxy (or point `AGENTIC_INTEREST_ENDPOINT` at a reachable Brain URL).
+Form submission needs Brain reachable (in-cluster proxy, or set `window.AGENTIC_INTEREST_ENDPOINT`).
 
 ## Deploy (CI)
 
@@ -38,7 +38,7 @@ Push to `main` → GitHub Actions builds the image, pushes to OCIR, and `helm up
 | `DEPLOY_KUBECONFIG_B64` | Base64 kubeconfig for the deploy ServiceAccount |
 | `OCIR_DOCKERCONFIG_B64` | *(optional)* `dockerconfigjson` for `ocir-credentials` secret |
 
-Copy these from the `moei-ai-office` repo’s `production` environment — same cluster, same OCIR tenancy.
+These are cluster deploy credentials (shared OKE/OCIR tenancy), not application source coupling.
 
 ## One-time OCI bootstrap
 
@@ -50,7 +50,7 @@ helm upgrade --install agentic-website ./helm \
   --wait
 ```
 
-Ensure Route 53 (or your DNS) points **`agentic.ae`** and **`www.agentic.ae`** at the OCI ingress load balancer IP — **not** at CloudFront and **not** at a redirect Ingress to `moei.agentic.ae`.
+Point **`agentic.ae`** and **`www.agentic.ae`** at the OCI ingress load balancer IP. Do **not** redirect apex to `moei.agentic.ae`.
 
 ## DNS
 
@@ -60,9 +60,11 @@ Ensure Route 53 (or your DNS) points **`agentic.ae`** and **`www.agentic.ae`** a
 | `www.agentic.ae` | same |
 | `moei.agentic.ae` | same LB, different Ingress (tenant app) |
 
-The apex is the **brand/marketing** surface. Tenant apps live at `<slug>.agentic.ae`.
+## Platform integration (read-only)
 
-## Related
+Waitlist rows land in Postgres via MOEI Brain:
 
-- Lead capture handler: `moei-ai-office` → `services/brain/src/routes/edge/marketing-interest.ts`
-- Legacy AWS setup (archived): `moei-ai-office/legacy/infra-marketing-aws/`
+- API: `POST /api/edge/marketing-interest` (public route on Brain)
+- Table: `public.marketing_leads`
+
+Brain/Kong changes ship from **moei-ai-office**; everything user-visible on agentic.ae ships from **this repo**.
