@@ -1,0 +1,32 @@
+replicaCount: 2
+
+image:
+  repository: dxb.ocir.io/axk5xnnluo5q/agentic-website
+  tag: latest
+  pullPolicy: IfNotPresent
+
+imagePullSecrets:
+  - name: ocir-credentials
+
+service:
+  port: 8080
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - agentic.ae
+    - www.agentic.ae
+  tls:
+    secretName: agentic-ae-tls
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
+    cpu: 200m
+    memory: 64Mi
+
+podDisruptionBudget:
+  minAvailable: 1

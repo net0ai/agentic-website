@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0500" />
+    <meta name="color-scheme" content="dark" />
+
+    <title>Agentic — Coming Soon</title>
+    <meta
+      name="description"
+      content="Agentic — the agentic operating system for governments and enterprises. Launching soon. Join the waitlist."
+    />
+
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/favicon.png" />
+
+    <meta property="og:title" content="Agentic — Coming Soon" />
+    <meta
+      property="og:description"
+      content="The agentic operating system, launching soon. Join the waitlist."
+    />
+    <meta property="og:image" content="/assets/desert-bg.webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://agentic.ae" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" as="image" href="/assets/desert-bg.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/agentic-logo.webp" />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+      crossorigin
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="bg__image"></div>
+      <div class="bg__veil"></div>
+      <div class="bg__grain"></div>
+    </div>
+
+    <canvas id="particles" aria-hidden="true"></canvas>
+
+    <main class="stage">
+      <header class="brand reveal" data-reveal-delay="0">
+        <img
+          src="/assets/agentic-logo.webp"
+          alt="Agentic"
+          class="brand__logo"
+          width="180"
+          height="56"
+        />
+      </header>
+
+      <section class="hero">
+        <p class="hero__eyebrow reveal" data-reveal-delay="120">
+          Built in the United Arab Emirates
+        </p>
+
+        <h1 class="hero__title reveal" data-reveal-delay="200">
+          <span class="shimmer">Coming&nbsp;Soon</span>
+        </h1>
+
+        <p class="hero__lede reveal" data-reveal-delay="320">
+          The agentic operating system for governments and enterprises.
+          A new way to think, decide, and act — with AI in the loop.
+        </p>
+
+        <form
+          id="interest-form"
+          class="interest reveal"
+          data-reveal-delay="460"
+          novalidate
+        >
+          <div class="interest__row">
+            <label class="field">
+              <span class="field__label">Name</span>
+              <input
+                type="text"
+                name="name"
+                autocomplete="name"
+                placeholder="Your name"
+                required
+              />
+            </label>
+            <label class="field">
+              <span class="field__label">Email</span>
+              <input
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="you@company.com"
+                required
+              />
+            </label>
+          </div>
+          <label class="field">
+            <span class="field__label">What brings you here? (optional)</span>
+            <textarea
+              name="message"
+              rows="2"
+              maxlength="500"
+              placeholder="Tell us about your team, your use case, anything…"
+            ></textarea>
+          </label>
+
+          <button type="submit" class="cta">
+            <span class="cta__label">Request early access</span>
+            <span class="cta__arrow" aria-hidden="true">&rarr;</span>
+          </button>
+
+          <p
+            id="form-status"
+            class="interest__status"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+
+      <footer class="meta reveal" data-reveal-delay="600">
+        <span>agentic.ae</span>
+        <span class="meta__dot" aria-hidden="true">&middot;</span>
+        <span>&copy; <span id="year"></span> Agentic</span>
+      </footer>
+    </main>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>

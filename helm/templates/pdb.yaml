@@ -1,0 +1,11 @@
+{{- if .Values.podDisruptionBudget.minAvailable }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: agentic-website
+spec:
+  minAvailable: {{ .Values.podDisruptionBudget.minAvailable }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: agentic-website
+{{- end }}
